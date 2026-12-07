@@ -1,12 +1,26 @@
 package com.example.ecominventoryservice.service;
 
+import com.example.ecominventoryservice.entity.Inventory;
+import com.example.ecominventoryservice.repository.InventoryRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class InventoryService {
 
-    public String checkInventory(String productId) {
-        System.out.println("Checking inventory for product ID: " + productId);
-        return productId.equals("1")? "In Stock" : "Out of Stock";
+    private InventoryRepository inventoryRepository;
+
+    public InventoryService(InventoryRepository inventoryRepository) {
+        this.inventoryRepository = inventoryRepository;
+    }
+
+    public Inventory checkInventory(Long productId) {
+        Optional<Inventory> inventory = inventoryRepository.findById(productId);
+        return inventory.get();
+    }
+
+    public void addInventory(Inventory inventory) {
+        inventoryRepository.save(inventory);
     }
 }

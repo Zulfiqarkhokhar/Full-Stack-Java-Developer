@@ -1,10 +1,8 @@
 package com.example.ecominventoryservice.controller;
 
+import com.example.ecominventoryservice.entity.Inventory;
 import com.example.ecominventoryservice.service.InventoryService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/inventory")
@@ -17,7 +15,13 @@ public class InventoryController {
     }
 
     @GetMapping("/{productId}")
-    public String checkInventory(@PathVariable String productId) {
+    public Inventory checkInventory(@PathVariable Long productId) {
         return inventoryService.checkInventory(productId);
+    }
+
+    @PostMapping("/add")
+    public String addInventory(@RequestBody Inventory inventory) {
+        inventoryService.addInventory(inventory);
+        return "Inventory added successfully";
     }
 }
